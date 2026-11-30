@@ -18,9 +18,9 @@ Costs are over the default image, built with Arm GNU 15.2.1 in
 `make size-report`: flash is `text + data`, and RAM is the Secure RAM the image
 reserves, partition stacks and bands included ([Footprint](Footprint.md#how-sizes-are-measured)).
 The default native image serves PSA Crypto from the Secure image and is
-96,317 bytes of flash and 37,880 bytes of RAM on the STM32H563, with wolfCrypt
+96,413 bytes of flash and 37,880 bytes of RAM on the STM32H563, with wolfCrypt
 built as portable C. The other rows are measured over the `WT_SECURE_PSA=0`
-image, 57,032 and 34,296 bytes on the STM32H563, and 56,552 and 34,280 bytes
+image, 57,128 and 34,296 bytes on the STM32H563, and 56,648 and 34,280 bytes
 on the STM32L562, whose default it is.
 [Footprint](Footprint.md) logs the sizes of every port and engine.
 
@@ -182,7 +182,7 @@ build `full` only, because their checks assert both guests.
 | --- | --- | --- |
 | `WT_GUEST_FLASH_WRP` | When `1`, verify the port's hardware write protection of each guest window before launch; a port with no guest flash fence then refuses every guest. Default `0`. | Set to `1` for hardened images, after provisioning the port's fence as its guide describes. |
 | `WT_ENGINE_HSM` | Legacy engine selector; unset by default. `0` maps to `WT_ENGINE=native` and `1` maps to `WT_ENGINE=hsm` when the public selector is not supplied. The build also derives this internal value from `WT_ENGINE`. | Prefer `WT_ENGINE` for new builds and do not supply conflicting selectors. The guest and Secure image must select the same engine. |
-| `WT_NVM_STORE` | NVM object store behind wolfHSM's `whNvmCb` interface: `native` (the native engine's default) or `wolfhsm`. The hsm engine always uses `wolfhsm`. On the STM32H563 default image `native` is 2,064 bytes smaller in flash and 3,348 smaller in RAM: the vault data band shrinks from 4 KiB to 1.75 KiB (`WT_SP_VAULT_DATA_SIZE` defaults to `0x700`) and the vault stack from 5 KiB to 4 KiB (`WT_SP_VAULT_STACK_SIZE` defaults to `0x1000`, for a 2,784 B high-water mark). See [Crypto Engines](Crypto-Engines.md#nvm-object-store). | The two stores use different on-flash formats. Changing it on a provisioned device reformats the store, and only in a provisioning lifecycle; a SECURED device fails closed. `native` requires `WT_ENGINE=native`. |
+| `WT_NVM_STORE` | NVM object store behind wolfHSM's `whNvmCb` interface: `native` (the native engine's default) or `wolfhsm`. The hsm engine always uses `wolfhsm`. On the STM32H563 default image `native` is 1,936 bytes smaller in flash and 3,348 smaller in RAM: the vault data band shrinks from 4 KiB to 1.75 KiB (`WT_SP_VAULT_DATA_SIZE` defaults to `0x700`) and the vault stack from 5 KiB to 4 KiB (`WT_SP_VAULT_STACK_SIZE` defaults to `0x1000`, for a 2,784 B high-water mark). See [Crypto Engines](Crypto-Engines.md#nvm-object-store). | The two stores use different on-flash formats. Changing it on a provisioned device reformats the store, and only in a provisioning lifecycle; a SECURED device fails closed. `native` requires `WT_ENGINE=native`. |
 | `WT_ATTEST_COSE` | Build the COSE attestation token service; default `1`. CI compile-checks `0`, and builds each port with its `port.json` `attest_cose` value. | `1` requires the wolfCOSE submodule and the configured attestation key backend. |
 | `WT_SECURE_PSA` | When `1`, serve PSA Crypto from the Secure image: wolfPSA runs in the crypto partition and the guest links the PSA client instead of wolfPSA. Default `1` with the native engine and `0` with wolfHSM; a port may default it to `0` in its `mk/target-<soc>.mk`. See [Crypto Engines](Crypto-Engines.md#psa-crypto-in-the-secure-image-wt_secure_psa1). | `1` requires `WT_ENGINE=native`; build every guest with the Secure image's value. |
 | `WT_SECURE_PSA_PROFILE` | Algorithm set of a `WT_SECURE_PSA=1` image: `compat` (default), `standard`, `lean` or `symmetric`. | Any other value stops the build. |

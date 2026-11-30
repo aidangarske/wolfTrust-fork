@@ -193,15 +193,15 @@ includes too:
 
 | Profile | Algorithms | STM32H563 Secure flash / RAM |
 | --- | --- | ---: |
-| `compat` (default) | The reference guest's set: P-256 ECDSA (deterministic) and ECDH, AES-GCM, CCM, CTR, CBC and ECB, SHA-256, HMAC, HKDF, PBKDF2, TLS 1.2 PRF | 96,317 / 37,880 |
-| `standard` | `compat` without PBKDF2, TLS 1.2 PRF, CBC, ECB and deterministic ECDSA (ECDSA uses a random nonce) | 89,571 / 37,880 |
-| `lean` | `standard` without CCM and AES decryption | 87,875 / 37,880 |
-| `symmetric` | `lean` without ECC in the PSA surface; ECC key imports and generation return `PSA_ERROR_NOT_SUPPORTED` | 83,139 / 37,880 |
+| `compat` (default) | The reference guest's set: P-256 ECDSA (deterministic) and ECDH, AES-GCM, CCM, CTR, CBC and ECB, SHA-256, HMAC, HKDF, PBKDF2, TLS 1.2 PRF | 96,413 / 37,880 |
+| `standard` | `compat` without PBKDF2, TLS 1.2 PRF, CBC, ECB and deterministic ECDSA (ECDSA uses a random nonce) | 89,667 / 37,880 |
+| `lean` | `standard` without CCM and AES decryption | 87,971 / 37,880 |
+| `symmetric` | `lean` without ECC in the PSA surface; ECC key imports and generation return `PSA_ERROR_NOT_SUPPORTED` | 83,235 / 37,880 |
 
 RAM is the Secure RAM the image reserves. It is the same for every profile:
 the crypto partition's stack grows from 5 to 6 KiB for wolfPSA's ECDSA, and its
 data band from 1.5 KiB to `WT_PSA_POOL_BYTES` plus 2 KiB. The opt-out,
-`WT_SECURE_PSA=0`, is 57,032 / 34,296 bytes. The PSA
+`WT_SECURE_PSA=0`, is 57,128 / 34,296 bytes. The PSA
 guest drops from 65,384 to 34,600 bytes of flash; it keeps wolfCrypt only for
 the attestation token verifier. In `standard`, wolfCrypt, wolfPSA, the
 service and the key glue are 55,021 bytes of that flash.
@@ -426,14 +426,14 @@ wolfBoot and Non-secure guest images are not included.
 
 | Engine and profile | `text` | `data` | `bss` | Flash | Secure RAM |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Native, default (`WT_SECURE_PSA=1`, `compat`) | 96,265 bytes | 52 bytes | 11,968 bytes | 96,317 bytes | 37,880 bytes |
-| Native, `WT_SECURE_PSA=1` `standard` | 89,523 bytes | 48 bytes | 11,968 bytes | 89,571 bytes | 37,880 bytes |
-| Native, `WT_SECURE_PSA=0` | 56,992 bytes | 40 bytes | 9,608 bytes | 57,032 bytes | 34,296 bytes |
+| Native, default (`WT_SECURE_PSA=1`, `compat`) | 96,361 bytes | 52 bytes | 11,968 bytes | 96,413 bytes | 37,880 bytes |
+| Native, `WT_SECURE_PSA=1` `standard` | 89,619 bytes | 48 bytes | 11,968 bytes | 89,667 bytes | 37,880 bytes |
+| Native, `WT_SECURE_PSA=0` | 57,088 bytes | 40 bytes | 9,608 bytes | 57,128 bytes | 34,296 bytes |
 | wolfHSM, default | 88,072 bytes | 52 bytes | 33,420 bytes | 88,124 bytes | 72,264 bytes |
 | wolfHSM over native `WT_SECURE_PSA=0` | 31,080 bytes | 12 bytes | 23,812 bytes | 31,092 bytes | 37,968 bytes |
-| Native, `full` | 107,812 bytes | 52 bytes | 18,860 bytes | 107,864 bytes | 48,872 bytes |
-| Native, `full`, `WT_SECURE_PSA=0` | 68,504 bytes | 40 bytes | 14,452 bytes | 68,544 bytes | 43,240 bytes |
-| wolfHSM, `full` | 99,872 bytes | 52 bytes | 55,108 bytes | 99,924 bytes | 91,744 bytes |
+| Native, `full` | 107,876 bytes | 52 bytes | 18,860 bytes | 107,928 bytes | 48,872 bytes |
+| Native, `full`, `WT_SECURE_PSA=0` | 68,536 bytes | 40 bytes | 14,452 bytes | 68,576 bytes | 43,240 bytes |
+| wolfHSM, `full` | 99,840 bytes | 52 bytes | 55,108 bytes | 99,892 bytes | 91,744 bytes |
 
 ### Stack contribution
 

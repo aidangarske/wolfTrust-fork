@@ -17,7 +17,7 @@ options. These are local builds, not published reference figures.
 
 | Image | Flash | Secure RAM |
 | --- | ---: | ---: |
-| wolfTrust Secure runtime, native default | 56,552 bytes | 34,280 bytes |
+| wolfTrust Secure runtime, native default | 56,648 bytes | 34,280 bytes |
 | TF-M v2.3.1 `tfm_s`, level 3 | 79,680 bytes | 45,728 bytes |
 | wolfBoot, STM32L5 secure application handoff | 27,216 bytes | 2,104 bytes |
 | TF-M BL2 (MCUboot, EC-P256) | 38,744 bytes | 27,408 bytes |
@@ -45,7 +45,7 @@ The crypto split matches TF-M's: both serve PSA Crypto from a Secure crypto
 partition, which wolfTrust's native default does with `WT_SECURE_PSA=1` (see
 [Crypto Engines](Crypto-Engines.md#psa-crypto-in-the-secure-image-wt_secure_psa1)).
 That default has more flash than TF-M. On the STM32H563 the `standard`
-profile, the closest to TF-M's Medium set, is 89,571 bytes of flash and 37,880
+profile, the closest to TF-M's Medium set, is 89,667 bytes of flash and 37,880
 bytes of Secure RAM: 9,891 bytes more flash and 7,848 bytes less RAM than the
 TF-M image above. The flash gap is the crypto stack and the non-crypto code
 the split below breaks down. The
@@ -66,15 +66,15 @@ management (TF-M's NS agent).
 | Category | wolfTrust STM32L562 | wolfTrust STM32H563 | TF-M STM32L562 |
 | --- | ---: | ---: | ---: |
 | SPM | 10,541 | 10,549 | 7,548 |
-| Storage | 13,102 | 13,088 | 13,156 |
+| Storage | 13,142 | 13,128 | 13,156 |
 | Attestation | 6,288 | 6,288 | 5,585 |
 | Guest management | 4,808 | 4,800 | 176 |
 | Platform | 3,490 | 4,041 | 9,104 |
-| Runtime, fill, linker | 493 | 537 | 1,689 |
-| **Non-crypto total** | **38,722** | **39,303** | **37,258** |
+| Runtime, fill, linker | 485 | 529 | 1,689 |
+| **Non-crypto total** | **38,754** | **39,335** | **37,258** |
 | Crypto | 20,662 | 60,041 | 42,422 |
 
-Measured 2026-11-27 with `WT_ENGINE=native WT_ATTEST_COSE=1 WT_LTO=0`. The
+Measured 2026-11-30 with `WT_ENGINE=native WT_ATTEST_COSE=1 WT_LTO=0`. The
 STM32L562 default runs PSA Crypto in the guest, so its crypto row holds only
 what the Secure services use; the STM32H563 serves PSA Crypto from the Secure
 image, as TF-M does.
@@ -112,9 +112,9 @@ Secure RAM = all RAM the Secure image reserves, partition stacks included
 
 - wolfTrust: the STM32L562 port built with its defaults (native engine, LTO,
   one guest, PSA Crypto in the guest): `make TARGET=stm32l562 secure-image` in
-  `ghcr.io/wolfssl/wolfboot-ci-m33mu:v1.25`. The same defaults give 96,317
+  `ghcr.io/wolfssl/wolfboot-ci-m33mu:v1.25`. The same defaults give 96,413
   bytes of flash and 37,880 bytes of Secure RAM for `TARGET=stm32h563`, which
-  serves PSA Crypto from the Secure image, or 57,032 and 34,296 with
+  serves PSA Crypto from the Secure image, or 57,128 and 34,296 with
   `WT_SECURE_PSA=0`.
 - wolfBoot: `config/examples/stm32l5-tz-wolftrust.config` (ECC256, SHA256,
   `WOLFBOOT_SECURE_APP=1`).

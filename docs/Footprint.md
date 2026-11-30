@@ -41,7 +41,7 @@ allowed that band on top.
 
 ## Measured sizes
 
-Measured 2026-11-27, with wolfCrypt built as portable C (the default). The `full` profile turns on all four add-ons
+Measured 2026-11-30, with wolfCrypt built as portable C (the default). The `full` profile turns on all four add-ons
 (`WT_MAX_GUESTS=2 WT_FWU=1 WT_MANIFEST_RUNTIME_CHECK=1 WT_SHA256_FAST=1`).
 The native default serves PSA Crypto from the Secure image (`WT_SECURE_PSA=1`)
 on every port but the STM32L562, whose default and the `WT_SECURE_PSA=0` rows
@@ -49,16 +49,16 @@ run wolfPSA in the guest. The wolfHSM engine always runs it in the guest.
 
 | Port | Engine | Default flash | Default RAM | `full` flash | `full` RAM |
 | --- | --- | ---: | ---: | ---: | ---: |
-| STM32H563 | native | 96,317 | 37,880 | 107,864 | 48,872 |
-| STM32H563 | native, `WT_SECURE_PSA=0` | 57,032 | 34,296 | 68,544 | 43,240 |
-| STM32H563 | hsm | 88,124 | 72,264 | 99,924 | 91,744 |
-| MIMXRT700 | native | 96,701 | 42,280 | 108,336 | 53,264 |
-| MIMXRT700 | native, `WT_SECURE_PSA=0` | 57,412 | 38,696 | 68,980 | 47,632 |
-| MIMXRT700 | hsm | 88,508 | 76,660 | 100,428 | 96,144 |
-| MCX N947 | native | 95,253 | 38,080 | 106,832 | 49,064 |
-| MCX N947 | native, `WT_SECURE_PSA=0` | 55,964 | 34,496 | 67,476 | 43,432 |
-| MCX N947 | hsm | 87,028 | 72,460 | 98,860 | 91,944 |
-| STM32L562 | native | 56,552 | 34,280 | 68,064 | 43,216 |
+| STM32H563 | native | 96,413 | 37,880 | 107,928 | 48,872 |
+| STM32H563 | native, `WT_SECURE_PSA=0` | 57,128 | 34,296 | 68,576 | 43,240 |
+| STM32H563 | hsm | 88,124 | 72,264 | 99,892 | 91,744 |
+| MIMXRT700 | native | 96,797 | 42,280 | 108,368 | 53,264 |
+| MIMXRT700 | native, `WT_SECURE_PSA=0` | 57,476 | 38,696 | 69,044 | 47,632 |
+| MIMXRT700 | hsm | 88,476 | 76,660 | 100,364 | 96,144 |
+| MCX N947 | native | 95,349 | 38,080 | 106,896 | 49,064 |
+| MCX N947 | native, `WT_SECURE_PSA=0` | 56,028 | 34,496 | 67,540 | 43,432 |
+| MCX N947 | hsm | 86,996 | 72,460 | 98,796 | 91,944 |
+| STM32L562 | native | 56,648 | 34,280 | 68,128 | 43,216 |
 
 The MIMXRT700 RAM includes its 4 KiB RAM code band (the NSC gateway and the
 NOR program code). The STM32L562 builds the native engine only.
@@ -173,19 +173,19 @@ Leave these at their defaults, which already favor speed:
 so the comparison covers both images: the Secure image and the application that
 calls it. `tools/measure_interface_footprint.sh` builds each port, engine and
 API with `WT_INTERFACE_PROFILE=default` and checks that every pair is present;
-the cross-compile workflow publishes its CSV. Measured 2026-11-27.
+the cross-compile workflow publishes its CSV. Measured 2026-11-30.
 
 Flash is Secure plus application, in bytes; RAM is reserved Secure RAM.
 
 | Port | Engine | PSA flash | TPM 2.0 flash | PKCS#11 flash | PSA RAM | TPM 2.0 RAM | PKCS#11 RAM |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| STM32H563 | native | 131,973 | 119,496 (-9.5%) | 102,208 (-22.6%) | 37,880 | 72,380 | 87,740 |
-| STM32H563 | hsm | 166,396 | 162,384 (-2.4%) | 142,280 (-14.5%) | 72,264 | 112,396 | 127,756 |
-| MIMXRT700 | native | 132,293 | 119,780 (-9.5%) | 102,560 (-22.5%) | 42,280 | 76,780 | 92,140 |
-| MIMXRT700 | hsm | 166,780 | 162,704 (-2.4%) | 142,632 (-14.5%) | 76,660 | 116,792 | 132,152 |
-| MCX N947 | native | 130,845 | 118,364 (-9.5%) | 101,128 (-22.7%) | 38,080 | 72,580 | 87,940 |
-| MCX N947 | hsm | 165,300 | 161,256 (-2.4%) | 141,168 (-14.6%) | 72,460 | 112,592 | 127,952 |
-| STM32L562 | native | 121,904 | 118,984 (-2.4%) | 101,740 (-16.5%) | 34,280 | 72,364 | 87,724 |
+| STM32H563 | native | 132,069 | 119,560 (-9.5%) | 102,304 (-22.5%) | 37,880 | 72,380 | 87,740 |
+| STM32H563 | hsm | 166,396 | 162,384 (-2.4%) | 142,248 (-14.5%) | 72,264 | 112,396 | 127,756 |
+| MIMXRT700 | native | 132,389 | 119,876 (-9.5%) | 102,624 (-22.5%) | 42,280 | 76,780 | 92,140 |
+| MIMXRT700 | hsm | 166,748 | 162,672 (-2.4%) | 142,600 (-14.5%) | 76,660 | 116,792 | 132,152 |
+| MCX N947 | native | 130,941 | 118,460 (-9.5%) | 101,192 (-22.7%) | 38,080 | 72,580 | 87,940 |
+| MCX N947 | hsm | 165,268 | 161,224 (-2.4%) | 141,136 (-14.6%) | 72,460 | 112,592 | 127,952 |
+| STM32L562 | native | 122,000 | 119,080 (-2.4%) | 101,836 (-16.5%) | 34,280 | 72,364 | 87,724 |
 
 The application shrinks because it no longer links a PSA Crypto client: the
 PKCS#11 proxy is under 8 KB. The Secure image grows by the provider (fwTPM or
